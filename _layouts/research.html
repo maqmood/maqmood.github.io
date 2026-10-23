@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="Mahmood AlQadi">
+    <meta name="description" content="{{ page.summary | default: 'Notes on UAE-listed companies by Mahmood AlQadi.' }}">
+    <title>{% if page.title %}{{ page.title }} | {% endif %}Research | AlQadi</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90' font-family='system-ui, sans-serif' font-weight='bold' fill='%232563eb'>♦</text></svg>">
+    <link rel="stylesheet" href="/assets/research/research.css">
+    <!-- Same storage key as the portfolio, so a theme picked on one page carries over. -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                if (saved === 'light' || saved === 'dark') {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    {% for script in page.scripts %}<script src="{{ script }}"></script>
+    {% endfor %}
+</head>
+<body>
+    <div class="wrap">
+        <header class="site-header">
+            <nav class="crumbs" aria-label="Site">
+                <a href="/">Mahmood AlQadi</a>
+                <span aria-hidden="true">/</span>
+                <a href="/research/">Research</a>
+            </nav>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <main>
+            {{ content }}
+        </main>
+
+        <footer class="site-footer">
+            {% include subscribe.html %}
+            {% include disclaimer.html %}
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var toggle = document.getElementById('theme-toggle');
+            var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+            function currentTheme() {
+                return root.getAttribute('data-theme') || (systemDark.matches ? 'dark' : 'light');
+            }
+            function syncLabel() {
+                toggle.setAttribute('aria-label',
+                    currentTheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+            }
+            toggle.addEventListener('click', function () {
+                var next = currentTheme() === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                syncLabel();
+            });
+            systemDark.addEventListener('change', syncLabel);
+            syncLabel();
+        })();
+    </script>
+</body>
+</html>

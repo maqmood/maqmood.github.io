@@ -1,0 +1,42 @@
+---
+layout: research
+---
+<article class="issue">
+    <header class="issue-header">
+        <p class="issue-meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>
+            {% if page.ticker %}<span class="ticker">{{ page.ticker }}</span>{% endif %}
+        </p>
+        <h1>{{ page.title }}</h1>
+        {% if page.summary %}<p class="issue-summary">{{ page.summary }}</p>{% endif %}
+    </header>
+
+    <div class="issue-body">
+        {{ content }}
+    </div>
+
+    {% if page.claims %}
+    <section class="claims" aria-labelledby="claims-title">
+        <h2 id="claims-title">Calls to check later</h2>
+        {% for claim in page.claims %}
+        <div class="claim claim-{{ claim.status | default: 'open' }}">
+            <p class="claim-text">{{ claim.text }}</p>
+            <p class="claim-check">
+                <span>Checked against: {{ claim.check }}</span>
+                <span class="claim-status">{{ claim.status | default: "open" }}</span>
+            </p>
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    {% if page.sources %}
+    <section class="sources">
+        <h2>Sources</h2>
+        <ol>
+            {% for s in page.sources %}<li><a href="{{ s.url }}">{{ s.title }}</a></li>
+            {% endfor %}
+        </ol>
+    </section>
+    {% endif %}
+</article>

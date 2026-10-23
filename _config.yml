@@ -1,0 +1,22 @@
+# Jekyll settings for malqadi.com.
+# The portfolio (index.html) has no front matter, so Jekyll copies it unchanged.
+# Only the research section uses layouts and Markdown.
+
+title: Mahmood AlQadi
+url: "https://malqadi.com"
+
+# Buttondown username (Buttondown > Settings > Basics)
+buttondown_username: "malqadi"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+# Research issues live in _posts and publish under /research/
+permalink: /research/:year/:month/:title/
+timezone: Asia/Dubai
+
+exclude:
+  - README.md
+  - RESEARCH.md
+  - CLAUDE.md

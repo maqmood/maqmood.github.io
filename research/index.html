@@ -1,0 +1,22 @@
+---
+layout: research
+title:
+---
+<section class="intro">
+    <h1>Research</h1>
+    <p>Notes on UAE-listed companies, built from filings, exchange disclosures and public data. Each issue ends with calls I check against later results.</p>
+</section>
+
+<section class="issue-list" aria-label="Issues">
+    {% for post in site.posts %}
+    <a class="issue-link" href="{{ post.url }}">
+        <span class="issue-link-date">{{ post.date | date: "%-d %b %Y" }}</span>
+        <span class="issue-link-text">
+            <span class="issue-link-title">{{ post.title }}</span>
+            {% if post.summary %}<span class="issue-link-summary">{{ post.summary }}</span>{% endif %}
+        </span>
+    </a>
+    {% else %}
+    <p class="empty">No issues yet. The first one covers the DIP Holding IPO.</p>
+    {% endfor %}
+</section>
