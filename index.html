@@ -30,7 +30,7 @@
         }
 
         /* :not([data-theme="light"]) lets an explicit light choice win over the system. */
-        @media (prefers-color-scheme: dark) {
+        @media screen and (prefers-color-scheme: dark) {
             :root:not([data-theme="light"]) {
                 --bg: #121212;
                 --text: #ececec;
@@ -40,12 +40,14 @@
             }
         }
 
-        :root[data-theme="dark"] {
-            --bg: #121212;
-            --text: #ececec;
-            --muted: #a0a0a0;
-            --rule: #2c2c2c;
-            --border: #636363;
+        @media screen {
+            :root[data-theme="dark"] {
+                --bg: #121212;
+                --text: #ececec;
+                --muted: #a0a0a0;
+                --rule: #2c2c2c;
+                --border: #636363;
+            }
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -117,9 +119,15 @@
         }
 
         /* Show the icon for the theme the button switches *to*. */
-        .theme-toggle .icon-moon { display: none; }
-        :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
-        :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+        .theme-toggle .icon-sun { display: none; }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+            :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+        }
+
+        :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 
         .role { margin: 0 0 0.15rem; }
         .tagline { margin: 0; color: var(--muted); }
@@ -302,7 +310,7 @@
 
         /* Motion can be genuinely unpleasant for vestibular disorders, so honour the
            system setting: everything lands immediately, at full opacity. */
-        @media (prefers-reduced-motion: reduce) {
+        @media (prefers-reduced-motion: reduce), print {
             .reveal,
             .on-scroll {
                 opacity: 1;
@@ -310,6 +318,11 @@
                 animation: none;
                 transition: none;
             }
+        }
+
+        @media print {
+            .theme-toggle,
+            .actions { display: none; }
         }
 
         /* === Small screens: stack every row, full-width buttons === */
@@ -540,7 +553,7 @@
 
         </main>
 
-        <footer class="on-scroll">© 2026 Mahmood AlQadi.</footer>
+        <footer>© 2026 Mahmood AlQadi.</footer>
 
     </div>
 
